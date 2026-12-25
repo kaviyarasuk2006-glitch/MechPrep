@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beam lab | MechPrep</title>
+<style>
+body{margin:auto;max-width:850px;padding:20px;background:#edf3f6;color:#133448;font:16px/1.55 system-ui}a,b{color:#00776b}header,section,details{padding:20px;border-radius:16px;margin:14px 0;background:white}header{background:#102e43;color:white}h1{margin:0}h2{font-size:18px}svg{width:100%;display:block}label{display:block;font-weight:600}input{width:100%;box-sizing:border-box;accent-color:#048274;padding:9px;font:inherit;border:1px solid #95abb2;border-radius:8px}div{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{background:#e4f5ef;padding:12px;border-radius:10px}strong{display:block;font-size:clamp(16px,4vw,23px)}button{border:none;background:#08776b;color:white;padding:11px;border-radius:9px;font:inherit;cursor:pointer}summary{cursor:pointer;font-weight:bold}small{display:block}output{font-weight:bold;color:#00776b}
+</style>
+<a href="./">← MechPrep practice</a>
+<header><h1>Beam lab</h1>Simply supported beam · One moving point load</header>
+<section><div><label>Span L (m)<input type="number" id="spanL" min="0.1" max="100" step="any" value="6"></label><label>Load P (kN)<input type="number" id="force" min="0.1" max="1000" step="any" value="12"></label></div>
+<p><label>Load position from A <output id="pos"></output><input type="range" id="slider" min="1" max="99" value="50"></label></p>
+<small lang="ta">சுமையை இடதுபுறம் நகர்த்திப் பாருங்கள். A ஆதாரத்தின் எதிர்விசை எப்படி மாறுகிறது?</small>
+<svg id="plot" viewBox="0 0 580 420" role="img" aria-label="Load position, shear force and bending moment diagrams"></svg>
+<div id="results" aria-live="polite"></div>
+<p id="work"></p><button onclick="resetLab()">Reset example</button> <button onclick="window.print()">Print / PDF</button></section>
+<details><summary>Why does the peak move? · விளக்கம்</summary><p>Taking moments about A gives Rᵦ × L = P × a. Vertical equilibrium gives Rₐ = P − Rᵦ. Shear drops by P at the load. The bending moment rises to Rₐ × a there, then falls to zero at B.</p><p lang="ta">சுமைக்கு அருகில் உள்ள ஆதாரம் அதிக விசையைத் தாங்கும். சுமை விழும் இடத்தில் வளைக்கும் திருப்புத்திறன் அதிகம். அதே சுமையை மையத்தில் வைக்கும்போது அதன் உச்ச மதிப்பு மிக அதிகமாகும்.</p></details>
+<details><summary>Try it yourself</summary>Set L = 6 m, P = 12 kN and position = 25%. Predict the reactions before moving the slider. Check that they add up to 12 kN. Then compare the peak moment at 25% and 75%.</details>
+<small>Educational model only. Static vertical load, ideal pin and roller, beam weight ignored. Positive sagging moment. Diagrams use separate vertical scales. Not for structural design.</small>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>Number(n.toPrecision(5));
+function resetLab(){el('force').value=12;el('spanL').value=6;el('slider').value=50;draw()}
+function draw(){
+const L=+el('spanL').value,P=+el('force').value,t=+el('slider').value/100;
+if(!(L>=0.1&&L<=100&&P>=0.1&&P<=1000)){
+el('plot').innerHTML=el('work').textContent=el('pos').textContent='';el('results').textContent='Use 0.1–100 m and 0.1–1000 kN.';return}
+const a=L*t,A=P*(1-t),B=P*t,M=A*a,x=50+480*t,u=225-55*A/P,v=225+55*B/P,y=397-78*4*t*(1-t);
+el('pos').textContent=fmt(a)+' m ('+Math.round(t*100)+'%)';
+const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="20" fill="#102e43">'+s+'</text>';
+el('plot').innerHTML=label(Math.max(75,Math.min(505,x)),24,fmt(P)+' kN')+
+'<path stroke="#8aabb9" stroke-dasharray="5 5" d="M'+x+' 85V397"/><path stroke="#dd5735" stroke-width="5" d="M'+x+' 32v47l-9 -12m9 12l9 -12"/><path stroke="#12384c" stroke-width="10" d="M50 88H530"/><path fill="#08776b" d="M50 93l-17 22h34Z"/><circle fill="#08776b" cx="530" cy="105" r="12"/>'+label(50,140,'A')+label(530,140,'B')+label(290,153,'Shear force (kN)')+
+'<path fill="#99e2d2" stroke="#06796f" stroke-width="3" d="M50 225V'+u+'H'+x+'V'+v+'H530V225Z"/><path stroke="#102e43" d="M50 225H530M50 397H530"/>'+label(97,211,'+'+fmt(A))+label(482,250,'−'+fmt(B))+label(290,306,'Bending moment (kN·m)')+
+'<path fill="#bddafa" stroke="#2764aa" stroke-width="3" d="M50 397L'+x+' '+y+'L530 397Z"/>';
+el('results').innerHTML=[['Reaction A',A,'kN'],['Reaction B',B,'kN'],['Peak moment',M,'kN·m'],['Location from A',a,'m']].map(r=>'<article>'+r[0]+'<strong>'+fmt(r[1])+' '+r[2]+'</strong></article>').join('');
+el('work').textContent='Rᵦ = P × a / L = '+fmt(P)+' × '+fmt(a)+' / '+fmt(L)+' ≈ '+fmt(B)+' kN. Peak moment = Rₐ × a ≈ '+fmt(M)+' kN·m.'}
+document.addEventListener('input',draw);draw()
+</script></html>
