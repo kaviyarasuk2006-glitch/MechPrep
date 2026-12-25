@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MechPrep • Mechanical practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#132e41;font:16px/1.55 system-ui}main{max-width:800px;margin:auto;padding:24px 16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:24px}strong{font-size:24px;letter-spacing:-1px}b,small{color:#08756c}small{font-weight:700;letter-spacing:1px}aside{background:#102e43;color:white;padding:26px;border-radius:20px;overflow:hidden}svg{float:right;width:30%;max-width:155px}h1,h2{line-height:1.25;margin:12px 0 18px}h1{font-size:clamp(25px,5vw,38px)}aside small{color:#7debd0}nav{margin:18px 0}button,input,select{font:inherit;color:inherit;padding:12px;border-radius:10px;border:1px solid #cbd8df;background:white;max-width:100%}button,select{cursor:pointer}button{font-weight:600}nav button{flex:1;padding:10px 4px;font-size:14px}button:hover:enabled{border-color:#08756c}.active,.go{background:#08756c;color:white;border-color:transparent}section{background:white;padding:clamp(16px,4vw,32px);border-radius:18px;box-shadow:0 4px 18px #1232}section button,input{display:block;width:100%;margin:10px 0;text-align:left}.go{text-align:center;margin-top:20px}.yes{background:#d6f7e9;color:#105a46}.no{background:#ffe6de;color:#86361c}button:disabled{cursor:default;opacity:1}progress{accent-color:#08756c;width:100%;height:9px;margin:18px 0}article{padding:14px;background:#eff6f9;border-radius:10px;margin:12px 0}footer{text-align:center;font-size:13px;color:#526778;margin:22px}label{display:block;margin:16px 0}select{width:65%}
+</style>
+<main><header><strong>⚙ Mech<b>Prep</b></strong><small>EN / தமிழ்</small></header>
+<aside><svg viewBox="0 0 160 140" fill="none" stroke="#74e3ca" stroke-width="2" aria-hidden="true"><g transform="rotate(-22 80 70)"><ellipse cx="108" cy="70" rx="34" ry="47"/><path fill="#18455b" d="M108 23H52a34 47 0 0 0 0 94h56a34 47 0 0 1 0-94Z"/><ellipse cx="52" cy="70" rx="34" ry="47"/><ellipse cx="52" cy="70" rx="21" ry="31"/><path d="M52 39Q27 70 52 101M2 70H157M52 8V132" stroke-dasharray="5 5"/></g></svg><small>MECHANICAL ENGINEERING</small><h1>Placement practice</h1>15 questions · 3 subjects · 2 calculators</aside>
+<nav><button onclick="mode(0)">Practice</button><button onclick="mode(1)">Review</button><button onclick="mode(2)">Calculators</button></nav>
+<section id="panel"></section><footer>MechPrep • Study tool • Progress stays in this browser</footer></main>
+<script>
+// Each row contains the prompt, correct answer, two distractors and bilingual feedback.
+const topics=['Strength of Materials','Manufacturing','Fluid Mechanics'];
+const bank=[
+['A rod carries an axial load of 2,000 N over 100 mm². What is its average stress?','20 MPa','200 MPa','2 MPa','Stress = force ÷ area. 2,000 ÷ 100 = 20 N/mm².','ஒரு சதுர மில்லிமீட்டருக்கு 20 நியூட்டன் விசை செயல்படுகிறது.'],
+['Which property measures resistance to indentation?','Hardness','Ductility','Toughness','A hardness test measures resistance to a local dent.','மேற்பரப்பில் பள்ளம் ஏற்படுவதை எதிர்க்கும் பண்பு.'],
+['A 500 mm bar stretches by 1 mm. What is its strain?','0.002','0.02','0.2','Strain = extension ÷ original length = 1 ÷ 500.','நீள மாற்றத்தை ஆரம்ப நீளத்தால் வகுக்கவும். இதற்கு அலகு இல்லை.'],
+['What is the slope of the straight elastic region of a tensile stress–strain graph?','Young’s modulus','Yield strength','Poisson’s ratio','With stress on the vertical axis, E = change in stress ÷ change in strain.','இந்தப் பகுதியில் கோட்டின் சாய்வு அதிகமானால் பொருளின் விறைப்புத்தன்மை அதிகம்.'],
+['In a solid circular shaft under elastic torsion, where is shear stress highest?','Outer surface','Center','Halfway to the surface','Shear stress increases linearly with radius.','மையத்திலிருந்து தூரம் அதிகரிக்கும்போது வெட்டு அழுத்தம் அதிகரிக்கும்.'],
+['In conventional lathe turning, which part provides the main cutting rotation?','Workpiece','Tool holder','Tailstock','The chuck spins the work while the tool feeds along it.','வேலைப்பொருள் சுழலும். வெட்டுக் கருவி நகரும்.'],
+['Which process forms external threads by plastic deformation?','Thread rolling','Thread cutting','Grinding','Dies press the metal into shape without cutting chips.','உலோகத்தை வெட்டாமல் அழுத்தி திருகுப் புரி உருவாக்கப்படுகிறது.'],
+['Which instrument directly checks an external diameter using a screw and anvil?','Outside micrometer','Feeler gauge','Surface plate','The part sits between the anvil and spindle.','நிலையான முனைக்கும் நகரும் முனைக்கும் இடையில் வைத்து விட்டத்தை அளக்கலாம்.'],
+['What does G01 commonly command in CNC machining?','Linear feed motion','Rapid positioning','Spindle stop','The tool follows a straight path at the programmed feed.','கருவி குறிப்பிட்ட ஊட்ட வேகத்தில் நேராக நகரும்.'],
+['Which welding process uses a non-consumable tungsten electrode?','TIG','MIG','Stick welding','TIG uses tungsten to sustain the arc. Filler can be added separately.','டங்ஸ்டன் மின்முனை வில்லை உருவாக்கும். தேவைப்பட்டால் தனியாக நிரப்பு உலோகம் சேர்க்கலாம்.'],
+['Water flows steadily through a full pipe. If area halves with no leakage, what happens to mean velocity?','It doubles','It halves','It stays constant','Q = A × V. Constant flow through half the area needs twice the speed.','அதே அளவு நீர் குறுகிய பகுதியைக் கடக்க வேகம் இரட்டிப்பாகும்.'],
+['What is the SI unit of dynamic viscosity?','Pa·s','m²/s','N/m','Dynamic viscosity relates shear stress to velocity gradient in a Newtonian fluid.','இயக்கப் பாகுத்தன்மையின் அலகு பாஸ்கல் விநாடி.'],
+['Which part transfers shaft energy to water in a centrifugal pump?','Impeller','Foot valve','Suction pipe','The rotating blades do work on the water.','சுழலும் இம்பெல்லர் நீருக்கு ஆற்றலை வழங்குகிறது.'],
+['What does Reynolds number compare?','Inertial and viscous forces','Pressure and temperature','Mass and volume','Re = ρVD/μ for pipe flow. It helps identify the flow regime.','நிலைம விசைக்கும் பாகியல் விசைக்கும் உள்ள விகிதம்.'],
+['Why prime a conventional non-self-priming centrifugal water pump?','Remove air and fill it with water','Increase motor speed','Reduce pipe diameter','Air in the casing can prevent the pump from developing enough suction.','உள்ளே இருக்கும் காற்றை வெளியேற்றி நீரை நிரப்பினால் பம்ப் நீரை இழுக்க முடியும்.']
+];
+const p=document.querySelector('section'),key='mechprep-v1';
+let historyMap={},topic=0,i=0,score=0,miss=[],deck=[],tab=0;
+try{historyMap=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function mode(n){tab=n;document.querySelectorAll('nav button').forEach((x,j)=>x.classList.toggle('active',j===n));if(!n)start();else if(n===1)review();else calc(0)}
+function start(errors=false){i=score=0;miss=[];deck=bank.map((_,j)=>j).filter(j=>errors?historyMap[j]===false:Math.floor(j/5)===topic);question(errors)}
+function question(errors){
+if(i===deck.length){p.innerHTML='<small>ROUND COMPLETE</small><h2>'+score+' / '+deck.length+' correct</h2>'+(miss.length?'Review the questions you missed.':'All correct. Try another subject!')+'<button class="go" onclick="mode(1)">Review progress</button><button onclick="mode(0)">Back to practice</button>';return}
+let j=deck[i],q=bank[j],opts=[1,2,3];for(let k=2;k>0;k--){let r=Math.floor(Math.random()*(k+1));[opts[k],opts[r]]=[opts[r],opts[k]]}
+p.innerHTML='<div class="row">'+(errors?'<b>Retry mistakes</b>':'<select aria-label="Subject" onchange="topic=+this.value;start()">'+topics.map((t,k)=>'<option value="'+k+'" '+(topic===k?'selected':'')+'>'+t+'</option>').join('')+'</select>')+'<b>'+(i+1)+' / '+deck.length+'</b></div><progress value="'+i+'" max="'+deck.length+'"></progress><h2>'+q[0]+'</h2>'+opts.map((v,k)=>'<button>'+('ABC'[k])+'　'+q[v]+'</button>').join('')+'<div role="status"></div>';
+let buttons=p.querySelectorAll('button');buttons.forEach((btn,k)=>btn.onclick=()=>{
+let ok=opts[k]===1;if(ok)score++;else miss.push(j);historyMap[j]=ok;try{localStorage.setItem(key,JSON.stringify(historyMap))}catch{}
+buttons.forEach((x,m)=>{x.disabled=true;x.className=opts[m]===1?'yes':k===m?'no':''});p.querySelector('progress').value=i+1;
+p.querySelector('[role=status]').innerHTML='<article><b>'+(ok?'Correct!':'Answer • '+q[1])+'</b><p>'+q[4]+'</p><span lang="ta">'+q[5]+'</span></article><button class="go">'+(i+1===deck.length?'See results':'Next question →')+'</button>';p.querySelector('.go').onclick=()=>{i++;question(errors)};p.querySelector('.go').focus()
+})}
+function review(){let wrong=bank.filter((_,j)=>historyMap[j]===false);p.innerHTML='<small>LATEST ANSWER PER QUESTION</small><h2>My progress</h2>'+topics.map((t,k)=>{let a=bank.map((_,j)=>historyMap[j]).slice(k*5,k*5+5);return '<article>'+t+'<br><b>'+a.filter(Boolean).length+' correct · '+a.filter(v=>v!==undefined).length+' of 5 tried</b></article>'}).join('')+(wrong.length?'<button class="go" onclick="start(true)">Retry mistakes ('+wrong.length+')</button>':'No mistakes saved.')+'<button onclick="mode(0)">Start a new round</button>'}
+function calc(n){let a=n?['Flow rate','Area (m²)','Mean speed (m/s)','Q = A × V','m³/s',0.2,4]:['Axial stress','Load magnitude (N)','Area (mm²)','σ = F ÷ A','MPa',2000,100];
+p.innerHTML='<select aria-label="Calculator" onchange="calc(+this.value)"><option value="0">Axial stress</option><option value="1" '+(n?'selected':'')+'>Flow rate</option></select><h2>'+a[3]+'</h2>'+[1,2].map(k=>'<label>'+a[k]+'<input type="number" step="any" value="'+a[k+4]+'"></label>').join('')+'<article role="status"></article>';p.oninput=()=>{if(tab!==2)return;let [x,y]=Array.from(p.querySelectorAll('input'),e=>e.valueAsNumber),v=n?x*y:x/y;p.querySelector('article').textContent=x>=0&&y>=0&&(n?x:y)>0&&Number.isFinite(v)?a[0]+' = '+x+(n?' × ':' ÷ ')+y+' = '+Number(v.toPrecision(7))+' '+a[4]:'Enter nonnegative values and an area greater than zero.'};p.oninput()}
+mode(0)
+</script></html>
